@@ -5297,7 +5297,7 @@ function brAl(m,kimden){if(!m||typeof m!='object')return;const i=BR.ev?kimden:br
 /* kendi iletim: kuransam doğrudan dağıtır, değilsem kurana yollarım */
 const brGon=m=>{if(!brVar())return;if(BR.ev){const g={...m,i:BR.ben};if(m.t=='h'){const c=BR.c.get(m.k);if(c&&c.open)c.send(g)}else brAt(g)}else brAt(m)};
 const brSil=q=>{for(const L of[O,NES]){const i=L.indexOf(q.o_);if(i>=0)L.splice(i,1)}q.o_=null;q.el?.remove();q.el=null};
-function brKapa(m){for(const q of BR.k.values())brSil(q);BR.k.clear();for(const c of BR.c.values())try{c.close()}catch{}BR.c.clear();const p=BR.p;BR.p=null;BR.d='';try{p&&p.destroy()}catch{}$('bsoh').hidden=true;$('brlog').hidden=true;brSohKap();if(m){BR.msj=m;uyari(m,4200)}brTaz()}
+function brKapa(m){for(const q of BR.k.values())brSil(q);BR.k.clear();const C=[...BR.c.values()],p=BR.p;BR.c.clear();BR.p=null;BR.d='';BR.msj='';for(const c of C)try{c.close()}catch{}try{p&&p.destroy()}catch{}$('bsoh').hidden=true;$('brlog').hidden=true;brSohKap();if(m){BR.msj=m;uyari(m,4200)}brTaz()}
 const brTaz=()=>{if(pn_&&pn_.b=='Online'&&!pn_.s)panCiz()};
 const brAcik=()=>{BR.d='acik';BR.msj='';BR.den=0;$('bsoh').hidden=false;brGon(brKim());efekt('uyan');brTaz()};
 const brBag=c=>{c.on('data',m=>brAl(m,c.peer));c.on('close',()=>{if(BR.ev){BR.c.delete(c.peer);const q=BR.k.get(c.peer);if(q){brYaz(q.a+' ayrıldı.');brSil(q);BR.k.delete(c.peer);brAt({t:'c',i:c.peer});brTaz()}}else if(BR.c.get(c.peer)==c)brDus()});c.on('error',()=>{})};
