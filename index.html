@@ -4761,7 +4761,7 @@ function ozAc(don){const q=ozBek();if(!q)return don&&don();const[k,s,L]=q;gel.oz
 /* sabah kalkınca sorar; kapatılırsa ertesi sabah ya da Beceriler sayfasından */
 setInterval(()=>{if(!play||OC||OLY||GC||ENL||MG||ol||sal||!$('yazi').hidden)return;cogBak();if(gel.ozs!=gun&&dk<540&&ozBek())ozAc()},900);
 /* coğrafya: defter notu, ilk kez gidilen bölge ve madende inilen her beş kat puan getirir */
-const cogBak=()=>{if(bolge!='ic'&&BOL[bolge])(gel.gzb||={})[bolge]=1;const t=not.length*130+Object.keys(gel.gzb||{}).length*150+(Math.min(120,derin)/5|0)*130,f=t-(xp.cografya||0);if(f>0)beceri('cografya',f,1)};
+const cogBak=()=>{if(bolge!='ic'&&BOL[bolge])(gel.gzb||={})[bolge]=1;const t=not.length*130+Object.keys(gel.gzb||{}).filter(r=>r!="ciftlik").length*150+(Math.min(120,derin)/5|0)*130,f=t-(xp.cografya||0);if(f>0)beceri('cografya',f,1)};
 /* eski kayıtların seviyesi yeni eşiklerde aynı kalır */
 {const E=[0,8,20,40,70,110,160,230,320,430,560];if(!gel.xpv)for(const k in xp){let i=0;while(i<10&&xp[k]>=E[i+1])i++;xp[k]=i>9?ESIK[10]:Math.round(ESIK[i]+(ESIK[i+1]-ESIK[i])*(xp[k]-E[i])/(E[i+1]-E[i]))}gel.xpv=1}
 {const eski=SAYFA.beceri;SAYFA.beceri=z=>{eski(z);[...z.querySelectorAll('.sr')].forEach((d,i)=>{const k=BEC[i][0],L=[5,10].map(s=>ozSec(k,s)).filter(Boolean);const t=L.map(q=>q[1]+': '+q[2]).join(' ');if(t){const o=d.onmouseenter;d.onmouseenter=d.onfocus=()=>acik(t);d.querySelector('span')?.append(mk_('small',L.map(q=>q[1]).join(', ')))}});if(ozBek()){const b=mk_('button','Özellik seç',{className:'ana ozb'});b.onclick=()=>{$('canta').hidden=true;ozAc()};z.prepend(b)}}}
