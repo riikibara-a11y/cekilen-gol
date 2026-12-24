@@ -20,7 +20,7 @@ button:focus-visible{outline:3px solid #fff4c0;outline-offset:2px}
 <body>
 <main><h1>Çekilen Göl</h1><div id="iz" role="progressbar" aria-label="Yükleme" aria-valuemin="0" aria-valuemax="100"><div id="su"></div></div><p id="yz">Oyun indiriliyor</p><button id="yn" hidden>Yeniden dene</button><noscript>Oyunun açılması için JavaScript gerekiyor.</noscript></main>
 <script>
-(()=>{const F='oyun-8f60205794b0.html',N=+'6903476',$=i=>document.getElementById(i),yaz=n=>{const p=Math.min(100,Math.round(n/N*100));$('su').style.width=p+'%';$('iz').setAttribute('aria-valuenow',p);$('yz').textContent=p<100?'Oyun indiriliyor, yüzde '+p:'Köy uyanıyor'};
+(()=>{const F='oyun-e2175ed4c089.html',N=+'6903759',$=i=>document.getElementById(i),yaz=n=>{const p=Math.min(100,Math.round(n/N*100));$('su').style.width=p+'%';$('iz').setAttribute('aria-valuenow',p);$('yz').textContent=p<100?'Oyun indiriliyor, yüzde '+p:'Köy uyanıyor'};
 const al=async()=>{let d=null;try{d=await caches.open('cekilen-gol')}catch{}
  const e=d&&await d.match(F).catch(()=>null);if(e){const t=await e.text();if(new Blob([t]).size==N){yaz(N);return t}}
  const r=await fetch(F);if(!r.ok)throw Error(r.status);const L=[];let n=0;if(r.body&&r.body.getReader){const o=r.body.getReader();for(;;){const{done,value}=await o.read();if(done)break;L.push(value);n+=value.length;yaz(n)}}else L.push(await r.arrayBuffer());
